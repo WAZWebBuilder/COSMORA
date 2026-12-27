@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #070b16;
+  --bg-surface: #10182a;
+  --bg-glass: rgba(20, 32, 54, 0.62);
+  --accent-blue: #70c8ff;
+  --accent-violet: #a78bfa;
+  --text-primary: #dce7f5;
+  --text-muted: #91a1b8;
+  --status-success: #70d6b0;
+  --status-warning: #f5c978;
+}
+
+@theme inline {
+  --color-background: var(--bg-deep);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-syne), sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+@property --hud-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes hud-spin {
+  to {
+    --hud-angle: 360deg;
+  }
+}
+
+html {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Editorial & Telemetry Type Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glass & HUD Surface */
+.observatory-glass {
+  background: rgba(16, 24, 42, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(220, 231, 245, 0.12);
+}
+
+.hud-chamfer {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.hud-orbit-border {
+  position: relative;
+}
+
+.hud-orbit-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--hud-angle),
+    transparent 0deg 260deg,
+    rgba(112, 200, 255, 0.75) 315deg,
+    rgba(167, 139, 250, 0.65) 340deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: hud-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hud-orbit-border::before {
+    animation: none;
+  }
+}
